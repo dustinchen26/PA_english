@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prevalence of Primary Aldosteronism Poster</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+          colors: {
+            chiTeal: '#2394a6',
+            chiTealDeep: '#1d7b8c',
+            chiTealAuthor: '#228294',
+            chiCoral: '#e4736c',
+            chiAmber: '#f6ae42',
+            chiGold: '#f39c2b',
+            chiSlate: '#aebbc4',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @media print {
+      @page {
+        size: 70cm 120cm;
+        margin: 0;
+      }
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .poster-wrapper {
+        transform: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .poster-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        border: none !important;
+        border-radius: 0 !important;
+      }
+    }
+
+    .title-halo {
+      text-shadow:
+        0 0 12px rgba(255, 255, 255, 0.98),
+        0 0 4px rgba(255, 255, 255, 0.95),
+        0 1px 2px rgba(29, 123, 140, 0.18);
+    }
+
+    .forest-scroll::-webkit-scrollbar {
+      height: 5px;
+    }
+    .forest-scroll::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-200/90 text-slate-800 antialiased selection:bg-cyan-100 selection:text-cyan-900 py-4 px-2 sm:px-6">
+
+  <!-- Non-Printing Floating Control Bar -->
+  <div class="no-print max-w-[1140px] mx-auto mb-4 bg-white/95 backdrop-blur border border-slate-300 rounded-xl px-4 py-2.5 shadow-sm flex flex-wrap items-center justify-between gap-3 sticky top-3 z-40">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#2394a6] text-white font-bold text-xs shadow-xs">PA</span>
+      <div>
+        <h2 class="text-xs sm:text-sm font-bold text-slate-800">Conference Poster (70 × 120 cm Clean Edition)</h2>
+        <p class="text-[11px] text-slate-500">Click any Figure card to inspect enlarged forest plots & subgroup metadata</p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <button id="zoomToggleBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 transition">
+        Zoom: Fit Width
+      </button>
+      <button id="copyTextBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 transition flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+        </svg>
+        <span id="copyTextLabel">Copy Corrected Text</span>
+      </button>
+      <button onclick="window.print()" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[#2394a6] hover:bg-[#1d7b8c] text-white shadow-xs transition flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+        </svg>
+        Print / Export PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification for Clipboard Copy -->
+  <div id="toastMsg" class="no-print fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg">
+    Corrected poster text copied to clipboard!
+  </div>
+
+  <!-- Poster Wrapper for Zoom Control -->
+  <div id="posterWrapper" class="poster-wrapper max-w-[1140px] mx-auto transition-all duration-200">
+    <!-- Main Poster Sheet (70 x 120 cm Aspect Ratio Aesthetic) -->
+    <main class="poster-sheet bg-gradient-to-b from-[#f9fafb] via-[#ffffff] to-[#f8fafc] rounded-2xl shadow-2xl border border-slate-300/80 overflow-hidden relative">
+
+      <!-- TOP-LEFT, TOP-RIGHT & UPPER-MARGIN DECORATIVE RIBBONS -->
+      <svg class="absolute top-0 left-0 w-full h-[380px] pointer-events-none select-none z-0" viewBox="0 0 1140 380" preserveAspectRatio="none">
+        <!-- Top-left translucent slate-gray wave underneath -->
+        <path d="M0,0 L460,0 C390,115 240,185 0,225 Z" fill="#d1d5db" opacity="0.52" />
+        <path d="M0,145 C140,140 265,105 385,0 L450,0 C335,135 185,185 0,195 Z" fill="#cbd5e1" opacity="0.45" />
+
+        <!-- Top-left soft coral-red ribbon curving down upper-left margin -->
+        <path d="M0,65 C85,55 155,95 160,175 C165,245 95,295 0,285 L0,235 C65,240 105,205 102,165 C99,122 52,102 0,115 Z" fill="#e4736c" opacity="0.88" />
+        <path d="M0,165 C45,160 72,185 68,220 C64,252 32,272 0,275 Z" fill="#f29b94" opacity="0.45" />
+
+        <!-- Top-right warm golden-amber wave sweeping across top-right corner & down upper-right edge -->
+        <path d="M620,0 L1140,0 L1140,265 C1075,215 1030,130 925,75 C830,25 715,12 620,0 Z" fill="#f7b74c" opacity="0.28" />
+        <path d="M760,0 L1140,0 L1140,210 C1085,155 1045,82 955,42 C885,10 815,5 760,0 Z" fill="#f5a623" opacity="0.36" />
+        <path d="M980,0 L1140,0 L1140,150 C1095,110 1055,55 980,0 Z" fill="#f39c2b" opacity="0.42" />
+      </svg>
+
+      <!-- HEADER SECTION -->
+      <header class="relative z-10 pt-5 pb-4 px-5 sm:px-9">
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-4 md:gap-5">
+
+          <!-- Left Chi Mei Medical Center Emblem Banner -->
+          <div class="shrink-0">
+            <div class="w-24 sm:w-[106px] bg-white rounded-b-[46px] shadow-md border border-slate-200/90 overflow-hidden flex flex-col items-center">
+              <!-- Top Teal Bar -->
+              <div class="w-full h-3 bg-[#2596a8]"></div>
+              <div class="w-full h-0.5 bg-[#e4736c]/60"></div>
+              <div class="pt-2.5 pb-3.5 px-2 flex flex-col items-center text-center">
+                <!-- Traditional Chinese Hospital Name -->
+                <span class="text-[15px] sm:text-base font-black tracking-[0.14em] text-[#1d7b8c] leading-none">奇美醫院</span>
+                <!-- Blue Medical Caduceus / Winged Logo -->
+                <svg class="w-14 h-14 my-1.5 text-[#1b75bc]" viewBox="0 0 80 80" fill="none">
+                  <!-- Outer Wings -->
+                  <path d="M36 22C21 15 8 17 4 23C12 25 22 27 36 26V22Z" fill="#1b75bc"/>
+                  <path d="M44 22C59 15 72 17 76 23C68 25 58 27 44 26V22Z" fill="#1b75bc"/>
+                  <path d="M36 28C24 24 13 26 9 30C16 32 25 33 36 32V28Z" fill="#2596a8" opacity="0.85"/>
+                  <path d="M44 28C56 24 67 26 71 30C64 32 55 33 44 32V28Z" fill="#2596a8" opacity="0.85"/>
+                  <!-- Central Staff -->
+                  <circle cx="40" cy="14" r="4.2" fill="#1b75bc"/>
+                  <rect x="38.2" y="18" width="3.6" height="50" rx="1.8" fill="#1b75bc"/>
+                  <!-- Intertwined Serpents -->
+                  <path d="M30 34C24 37 25 43 32 45L48 50C54 52 53 58 46 60L34 63" stroke="#1b75bc" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M50 34C56 37 55 43 48 45L32 50C26 52 27 58 34 60L46 63" stroke="#2596a8" stroke-width="3.2" stroke-linecap="round"/>
+                </svg>
+                <span class="text-[11px] font-extrabold tracking-[0.16em] text-[#1d7b8c] uppercase">TAIWAN</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Centered Title, Authors, Affiliations & Footnote -->
+          <div class="flex-1 text-center pt-1">
+            <!-- 3-Line Centered Title in Deep Teal with Crisp White Halo -->
+            <h1 class="title-halo text-xl sm:text-2xl lg:text-[28px] font-extrabold text-[#1d7b8c] leading-[1.22] tracking-tight">
+              Prevalence of primary aldosteronism throughout<br class="hidden sm:inline" />
+              the hypertension severity spectrum and by referral<br class="hidden sm:inline" />
+              setting: a systematic review and meta-analysis
+            </h1>
+
+            <!-- Authors -->
+            <p class="mt-2.5 text-xs sm:text-sm lg:text-[14.5px] font-bold italic text-[#228294]">
+              Yu-Wen Lin<sup class="not-italic font-semibold">1</sup>, Po-Cheng Wu<sup class="not-italic font-semibold">2</sup>, Phu Nguyen Trong Tran<sup class="not-italic font-semibold">3</sup>, Vin-Cent Wu<sup class="not-italic font-semibold">4</sup>, Jui-Yi Chen<sup class="not-italic font-semibold">1,5,6</sup> and TAIPAI group
+            </p>
+
+            <!-- 6 Numbered Affiliations -->
+            <div class="mt-2 text-[10.5px] sm:text-[11.5px] text-[#374151] leading-[1.38] space-y-0.5 max-w-4xl mx-auto">
+              <p><sup>1</sup>Division of Nephrology, Department of Internal Medicine, Chi Mei Medical Center, Tainan, Taiwan</p>
+              <p><sup>2</sup>Department of General Medicine, Chi Mei Medical Center, Tainan, Taiwan</p>
+              <p><sup>3</sup>Department of Internal Medicine, Faculty of Medicine, Can Tho University of Medicine and Pharmacy, Vietnam</p>
+              <p><sup>4</sup>Department of Nephrology, National Taiwan University Hospital, Taipei, Taiwan</p>
+              <p><sup>5</sup>Department of Health and Nutrition, Chia Nan University of Pharmacy and Science, Tainan, Taiwan</p>
+              <p><sup>6</sup>Department of Public Health, College of Medicine, National Cheng Kung University, Tainan, Taiwan</p>
+            </div>
+
+            <!-- Group Footnote Pill -->
+            <div class="mt-2 inline-block bg-white/85 border border-slate-200/80 rounded-full px-4 py-1 shadow-2xs">
+              <p class="text-[10.5px] sm:text-[11px] font-medium text-[#4b6b73]">
+                *NSARF (National Taiwan University Hospital Study Group of ARF) and TAIPAI, (Taiwan Primary Aldosteronism Investigators), Taipei, Taiwan
+              </p>
+            </div>
+          </div>
+
+          <!-- Spacer on Desktop to balance Left Emblem for True Optical Centering -->
+          <div class="hidden md:block w-[106px] shrink-0" aria-hidden="true"></div>
+        </div>
+      </header>
+
+      <!-- MAIN POSTER BODY -->
+      <div class="relative z-10 px-5 sm:px-9 pb-14 space-y-3.5">
+
+        <!-- SECTION 1: Background -->
+        <section class="bg-white/90 backdrop-blur-2xs rounded-xl p-3.5 sm:px-5 sm:py-3.5 border border-slate-200/80 shadow-2xs">
+          <div class="inline-block bg-[#2394a6] text-white font-bold text-xs sm:text-[13px] px-4 py-1 rounded-full shadow-2xs mb-2">
+            Background
+          </div>
+          <p class="text-xs sm:text-[13px] leading-[1.52] text-slate-800 text-justify">
+            Primary aldosteronism (PA) is a common but underdiagnosed cause of hypertension associated with excess cardiovascular and kidney risk, yet its population burden remains poorly defined. Reported prevalence varies substantially by hypertension severity and referral setting, complicating the interpretation and generalisability of epidemiological estimates. We aimed to define PA prevalence throughout the blood-pressure spectrum and determine how clinical setting, geography, socioeconomic context, and calendar time shape its epidemiology.
+          </p>
+        </section>
+
+        <!-- SECTION 2: Methods -->
+        <section class="bg-white/90 backdrop-blur-2xs rounded-xl p-3.5 sm:px-5 sm:py-3.5 border border-slate-200/80 shadow-2xs relative">
+          <!-- Subtle right-margin amber accent matching reference image -->
+          <div class="hidden sm:block absolute -right-9 top-1/2 -translate-y-1/2 w-8 h-24 rounded-l-full bg-[#f5a623]/85 pointer-events-none"></div>
+          <div class="inline-block bg-[#2394a6] text-white font-bold text-xs sm:text-[13px] px-4 py-1 rounded-full shadow-2xs mb-2">
+            Methods
+          </div>
+          <p class="text-xs sm:text-[13px] leading-[1.52] text-slate-800 text-justify">
+            We searched PubMed, Embase, and the Cochrane Library from database inception to May 15, 2026, for studies reporting PA prevalence in the normotensive population or among people with hypertension or resistant hypertension. Each population was stratified by recruitment setting (referral or non-referral). Two reviewers independently selected studies, extracted data, and assessed study quality with the JBI (Joanna Briggs Institute) critical appraisal checklist for studies reporting prevalence data, as appropriate. We pooled prevalence in each stratum using random-effects generalised linear mixed models with a logit link. Prespecified subgroup analyses considered study design, study scale, WHO region, and national income category. For hypertensive populations, meta-regression assessed temporal trends and interactions between the midpoint of data collection and these study-level characteristics.
+          </p>
+        </section>
+
+        <!-- SECTION 3: Results -->
+        <section class="bg-white/90 backdrop-blur-2xs rounded-xl p-3.5 sm:px-5 sm:py-3.5 border border-slate-200/80 shadow-2xs">
+          <div class="inline-block bg-[#2394a6] text-white font-bold text-xs sm:text-[13px] px-4 py-1 rounded-full shadow-2xs mb-2">
+            Results
+          </div>
+          <p class="text-xs sm:text-[13px] leading-[1.52] text-slate-800 text-justify">
+            We included <strong class="font-bold text-slate-900">51 studies</strong> comprising <strong class="font-bold text-slate-900">59,383 participants</strong> and <strong class="font-bold text-slate-900">4,533 PA cases</strong>. In non-referral settings, pooled PA prevalence increased from <strong class="font-bold text-[#1d7b8c]">3.9 per 100 people (95% CI 1.1–13.2)</strong> (<a href="#fig-1" class="underline decoration-[#f6ae42] decoration-2 font-semibold text-[#1d7b8c] hover:text-[#d97706]">Figure 1</a>) in the normotensive population to <strong class="font-bold text-[#1d7b8c]">7.4 (5.6–9.7)</strong> (<a href="#fig-2" class="underline decoration-[#f6ae42] decoration-2 font-semibold text-[#1d7b8c] hover:text-[#d97706]">Figure 2</a>) among people with hypertension and <strong class="font-bold text-[#1d7b8c]">14.9 (7.5–27.3)</strong> (<a href="#fig-3" class="underline decoration-[#f6ae42] decoration-2 font-semibold text-[#1d7b8c] hover:text-[#d97706]">Figure 3</a>) among those with resistant hypertension. Corresponding estimates in referral settings were <strong class="font-bold text-[#1d7b8c]">13.0 per 100 people (7.7–21.1)</strong> (<a href="#fig-4" class="underline decoration-[#f6ae42] decoration-2 font-semibold text-[#1d7b8c] hover:text-[#d97706]">Figure 4</a>), <strong class="font-bold text-[#1d7b8c]">12.3 (8.6–17.3)</strong> (<a href="#fig-5" class="underline decoration-[#f6ae42] decoration-2 font-semibold text-[#1d7b8c] hover:text-[#d97706]">Figure 5</a>), and <strong class="font-bold text-[#1d7b8c]">21.7 (13.6–32.9)</strong> (<a href="#fig-6" class="underline decoration-[#f6ae42] decoration-2 font-semibold text-[#1d7b8c] hover:text-[#d97706]">Figure 6</a>), respectively. Estimates varied by WHO region and national income category, although several subgroups contained few studies. Among non-referral hypertensive populations, the temporal trend differed by WHO region (<em>p</em> interaction=0.03).
+          </p>
+        </section>
+
+        <!-- SECTION 4: Conclusion -->
+        <section class="bg-white/90 backdrop-blur-2xs rounded-xl p-3.5 sm:px-5 sm:py-3.5 border border-slate-200/80 shadow-2xs">
+          <div class="inline-block bg-[#2394a6] text-white font-bold text-xs sm:text-[13px] px-4 py-1 rounded-full shadow-2xs mb-2">
+            Conclusion
+          </div>
+          <p class="text-xs sm:text-[13px] leading-[1.52] text-slate-800 text-justify">
+            PA is common throughout the blood-pressure spectrum, with prevalence estimates rising numerically with hypertension severity and remaining higher in referral settings. This pattern reflects differences in clinical phenotype, population selection, and case ascertainment rather than a single universal prevalence. Recognising this context dependency is essential for defining disease burden and informing PA screening strategies.
+          </p>
+        </section>
+
+        <!-- ASYMMETRIC TWO-COLUMN FOREST PLOT GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1 items-start">
+
+          <!-- LEFT COLUMN: Non-referral settings (Figures 1, 2, 3) -->
+          <div class="space-y-4">
+            <div id="fig-1" class="figure-card bg-white/95 rounded-xl p-3.5 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#f6ae42] transition cursor-pointer" data-fig="1"></div>
+            <div id="fig-2" class="figure-card bg-white/95 rounded-xl p-3.5 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#f6ae42] transition cursor-pointer" data-fig="2"></div>
+            <div id="fig-3" class="figure-card bg-white/95 rounded-xl p-3.5 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#f6ae42] transition cursor-pointer" data-fig="3"></div>
+          </div>
+
+          <!-- RIGHT COLUMN: Referral settings (Figures 4, 5, 6) -->
+          <div class="space-y-4">
+            <div id="fig-4" class="figure-card bg-white/95 rounded-xl p-3.5 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#f6ae42] transition cursor-pointer" data-fig="4"></div>
+            <div id="fig-5" class="figure-card bg-white/95 rounded-xl p-3.5 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#f6ae42] transition cursor-pointer" data-fig="5"></div>
+            <div id="fig-6" class="figure-card bg-white/95 rounded-xl p-3.5 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#f6ae42] transition cursor-pointer" data-fig="6"></div>
+
+            <!-- Lower-right Mottos aligned with reference image -->
+            <div class="pt-4 pb-2 flex items-center justify-center lg:justify-end pr-2">
+              <p class="text-xs sm:text-[13px] font-semibold tracking-wide text-[#a87c78]/90">
+                Compassion <span class="mx-1.5">·</span> Accountability <span class="mx-1.5">·</span> Effectiveness
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BOTTOM-LEFT & BOTTOM-RIGHT DECORATIVE RIBBONS -->
+      <svg class="absolute bottom-0 left-0 w-full h-[260px] pointer-events-none select-none z-0" viewBox="0 0 1140 260" preserveAspectRatio="none">
+        <!-- Bottom-left warm golden-amber ribbon & coral-red wave meeting at corner -->
+        <path d="M0,45 C42,85 55,145 25,205 C110,185 215,195 310,260 L0,260 Z" fill="#f39c2b" opacity="0.88" />
+        <path d="M0,165 C145,155 295,185 450,260 L0,260 Z" fill="#e4736c" opacity="0.86" />
+        <path d="M295,215 C385,205 465,225 535,260 L340,260 Z" fill="#cbd5e1" opacity="0.6" />
+
+        <!-- Bottom-right overlapping cool slate-gray and teal waves curving up from bottom-right corner -->
+        <path d="M770,260 C835,175 955,115 1140,95 L1140,260 Z" fill="#aebbc4" opacity="0.55" />
+        <path d="M845,260 C910,190 1005,145 1140,130 L1140,260 Z" fill="#ffffff" opacity="0.72" />
+        <path d="M905,260 C965,205 1045,170 1140,160 L1140,260 Z" fill="#38a3b4" opacity="0.82" />
+      </svg>
+
+    </main>
+  </div>
+
+  <!-- Enlarged Forest Plot Modal -->
+  <div id="figureModal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-4 sm:p-6">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-3 mb-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span id="modalBadge" class="inline-block bg-[#f6ae42] text-white text-xs font-bold px-3.5 py-0.5 rounded-full">Figure 1.</span>
+            <span id="modalContext" class="text-xs font-bold text-[#1d7b8c] uppercase tracking-wide"></span>
+          </div>
+          <h3 id="modalTitle" class="text-base sm:text-lg font-bold text-slate-900"></h3>
+          <p id="modalSubtitle" class="text-xs text-slate-600 mt-0.5"></p>
+        </div>
+        <button id="closeModalBtn" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Exact study-level & pooled datasets matching reference image 308385.jpg
+    const figuresData = [
+      {
+        id: 1,
+        label: "Figure 1.",
+        setting: "Non-referral",
+        population: "Normotensive Population",
+        scaleMax: 30,
+        ticks: [0, 5, 10, 15, 20, 25, 30],
+        pooled: { events: 68, total: 866, est: 3.9, low: 1.1, high: 13.2 },
+        heterogeneity: "Tau² = 1.7515; Chi² = 15.70, df = 4 (P = 0.0035); I² = 74.6%",
+        studies: [
+          { name: "Fardella et al. 2000", events: 3, total: 205, est: 1.5, low: 0.3, high: 4.2 },
+          { name: "Williams et al. 2006", events: 0, total: 118, est: 0.0, low: 0.0, high: 3.1 },
+          { name: "Ito et al. 2010", events: 3, total: 44, est: 6.8, low: 1.4, high: 18.7 },
+          { name: "Baudrand et al. 2017", events: 29, total: 210, est: 13.8, low: 9.4, high: 19.2 },
+          { name: "Brown et al. 2020", events: 33, total: 289, est: 11.4, low: 8.0, high: 15.7 }
+        ]
+      },
+      {
+        id: 2,
+        label: "Figure 2.",
+        setting: "Non-referral",
+        population: "Hypertensive Population",
+        scaleMax: 60,
+        ticks: [0, 10, 20, 30, 40, 50, 60],
+        pooled: { events: 2153, total: 32440, est: 7.4, low: 5.6, high: 9.7 },
+        heterogeneity: "Tau² = 0.6132; Chi² = 950.25, df = 27 (P < 0.0001); I² = 96.6%",
+        studies: [
+          { name: "Gordon et al. 1993", events: 6, total: 52, est: 11.5, low: 4.4, high: 23.4 },
+          { name: "Loh et al. 2000", events: 16, total: 350, est: 4.6, low: 2.6, high: 7.3 },
+          { name: "Fardella et al. 2000", events: 29, total: 305, est: 9.5, low: 6.5, high: 13.4 },
+          { name: "Mosso et al. 2003", events: 37, total: 609, est: 6.1, low: 4.3, high: 8.3 },
+          { name: "Strauch et al. 2003", events: 77, total: 402, est: 19.2, low: 15.4, high: 23.3 },
+          { name: "Omura et al. 2004", events: 61, total: 1020, est: 6.0, low: 4.6, high: 7.6 },
+          { name: "Mulatero et al.(1) 2004", events: 145, total: 1363, est: 10.6, low: 9.0, high: 12.4 },
+          { name: "Mulatero et al.(2) 2004", events: 120, total: 1112, est: 10.8, low: 9.0, high: 12.8 },
+          { name: "Mulatero et al.(3) 2004", events: 177, total: 3850, est: 4.6, low: 4.0, high: 5.3 },
+          { name: "Mulatero et al.(4) 2004", events: 66, total: 914, est: 7.2, low: 5.6, high: 9.1 },
+          { name: "Schwartz et al. 2005", events: 15, total: 118, est: 12.7, low: 7.3, high: 20.1 },
+          { name: "Williams et al. 2006", events: 11, total: 347, est: 3.2, low: 1.6, high: 5.6 },
+          { name: "Ito et al. 2010", events: 8, total: 248, est: 3.2, low: 1.4, high: 6.3 },
+          { name: "Westerdahl et al. 2011", events: 11, total: 200, est: 5.5, low: 2.8, high: 9.6 },
+          { name: "Rijwijnredotti et al. 2012", events: 20, total: 353, est: 5.7, low: 3.5, high: 8.6 },
+          { name: "Monticone et al. 2017", events: 99, total: 1672, est: 5.9, low: 4.8, high: 7.2 },
+          { name: "Kayser et al. 2018", events: 9, total: 343, est: 2.6, low: 1.2, high: 4.9 },
+          { name: "Xu et al.(3) 2020", events: 40, total: 1030, est: 3.9, low: 2.8, high: 5.3 },
+          { name: "Brown et al. 2020", events: 62, total: 318, est: 19.5, low: 15.3, high: 24.3 },
+          { name: "Xu et al.(1) 2021", events: 251, total: 7594, est: 3.3, low: 2.9, high: 3.7 },
+          { name: "Asbach et al. 2022", events: 11, total: 280, est: 3.9, low: 2.0, high: 6.9 },
+          { name: "Dauden et al. 2023", events: 37, total: 492, est: 7.5, low: 5.4, high: 10.2 },
+          { name: "Jonsari et al. 2023", events: 11, total: 144, est: 7.6, low: 3.9, high: 13.3 },
+          { name: "Makris et al. 2025", events: 53, total: 1181, est: 4.5, low: 3.4, high: 5.8 },
+          { name: "Fraser et al. 2025", events: 6, total: 207, est: 2.9, low: 1.1, high: 6.2 },
+          { name: "Wang et al. 2025", events: 175, total: 1482, est: 11.8, low: 10.2, high: 13.6 },
+          { name: "Brown et al. 2025", events: 118, total: 487, est: 24.2, low: 20.5, high: 28.3 },
+          { name: "Parisien-La Salle et al. 2026", events: 40, total: 77, est: 51.9, low: 40.3, high: 63.5 }
+        ]
+      },
+      {
+        id: 3,
+        label: "Figure 3.",
+        setting: "Non-referral",
+        population: "Resistant Hypertension Population",
+        scaleMax: 60,
+        ticks: [0, 10, 20, 30, 40, 50, 60],
+        pooled: { events: 200, total: 1129, est: 14.9, low: 7.5, high: 27.3 },
+        heterogeneity: "Tau² = 0.4493; Chi² = 25.85, df = 3 (P < 0.0001); I² = 88.0%",
+        studies: [
+          { name: "Ribeiro et al. 2009", events: 1, total: 7, est: 14.3, low: 0.4, high: 57.9 },
+          { name: "Pedrosa et al. 2011", events: 7, total: 125, est: 5.6, low: 2.3, high: 11.2 },
+          { name: "Brown et al. 2020", events: 58, total: 207, est: 28.0, low: 22.0, high: 34.7 },
+          { name: "Kvapil et al. 2026", events: 134, total: 790, est: 17.0, low: 14.4, high: 19.8 }
+        ]
+      },
+      {
+        id: 4,
+        label: "Figure 4.",
+        setting: "Referral",
+        population: "Normotensive Population",
+        scaleMax: 30,
+        ticks: [0, 5, 10, 15, 20, 25, 30],
+        pooled: { events: 13, total: 100, est: 13.0, low: 7.7, high: 21.1 },
+        heterogeneity: "Single study stratum",
+        studies: [
+          { name: "Markou et al. 2013", events: 13, total: 100, est: 13.0, low: 7.1, high: 21.2 }
+        ]
+      },
+      {
+        id: 5,
+        label: "Figure 5.",
+        setting: "Referral",
+        population: "Hypertensive Population",
+        scaleMax: 60,
+        ticks: [0, 10, 20, 30, 40, 50, 60],
+        pooled: { events: 1789, total: 20670, est: 12.3, low: 8.6, high: 17.3 },
+        heterogeneity: "Tau² = 0.6685; Chi² = 1211.54, df = 16 (P < 0.0001); I² = 98.7%",
+        studies: [
+          { name: "Lim et al.(2) 2000", events: 43, total: 465, est: 9.2, low: 6.8, high: 12.3 },
+          { name: "Trenkel et al. 2002", events: 19, total: 163, est: 11.7, low: 7.2, high: 17.6 },
+          { name: "Stowasser et al. 2003", events: 54, total: 300, est: 18.0, low: 13.8, high: 22.8 },
+          { name: "Milliez et al. 2005", events: 124, total: 5500, est: 2.3, low: 1.9, high: 2.7 },
+          { name: "Rossi et al. 2006", events: 126, total: 1125, est: 11.2, low: 9.4, high: 13.2 },
+          { name: "Fogari et al. 2007", events: 177, total: 3000, est: 5.9, low: 5.1, high: 6.8 },
+          { name: "Morillas et al. 2008", events: 11, total: 183, est: 6.0, low: 3.0, high: 10.5 },
+          { name: "Di Murro et al. 2010", events: 43, total: 325, est: 13.2, low: 9.7, high: 17.4 },
+          { name: "Matrozova et al. 2010", events: 38, total: 472, est: 8.1, low: 5.8, high: 10.9 },
+          { name: "Yin et al. 2012", events: 39, total: 313, est: 12.5, low: 9.0, high: 16.6 },
+          { name: "Burrello et al. 2020", events: 398, total: 5100, est: 7.8, low: 7.1, high: 8.6 },
+          { name: "Alam et al. 2021", events: 36, total: 202, est: 17.8, low: 12.8, high: 23.8 },
+          { name: "Libianto et al. 2022", events: 35, total: 247, est: 14.2, low: 10.1, high: 19.2 },
+          { name: "Hu et al. 2025", events: 41, total: 316, est: 13.0, low: 9.5, high: 17.2 },
+          { name: "Jahan et al. 2026", events: 103, total: 328, est: 31.4, low: 26.4, high: 36.7 },
+          { name: "Li et al. 2026", events: 281, total: 1623, est: 17.3, low: 15.5, high: 19.2 },
+          { name: "Shah et al. 2026", events: 221, total: 408, est: 54.0, low: 49.1, high: 59.1 }
+        ]
+      },
+      {
+        id: 6,
+        label: "Figure 6.",
+        setting: "Referral",
+        population: "Resistant Hypertension Population",
+        scaleMax: 60,
+        ticks: [0, 10, 20, 30, 40, 50, 60],
+        pooled: { events: 955, total: 5153, est: 21.7, low: 13.6, high: 32.9 },
+        heterogeneity: "Tau² = 0.6355; Chi² = 570.18, df = 7 (P < 0.0001); I² = 98.7%",
+        studies: [
+          { name: "Nishizaka et al. 2003", events: 38, total: 265, est: 21.9, low: 17.1, high: 27.4 },
+          { name: "Douma et al. 2008", events: 182, total: 1616, est: 11.3, low: 9.8, high: 12.9 },
+          { name: "Sang et al. 2013", events: 113, total: 1594, est: 7.1, low: 5.9, high: 8.5 },
+          { name: "Florczak et al. 2013", events: 32, total: 204, est: 15.7, low: 11.0, high: 21.4 },
+          { name: "Parasiliti-Caprino et al. 2020", events: 37, total: 116, est: 29.1, low: 20.9, high: 38.6 },
+          { name: "Brown et al. 2020", events: 90, total: 408, est: 22.1, low: 18.1, high: 26.4 },
+          { name: "Leung et al. 2023", events: 442, total: 868, est: 50.9, low: 47.5, high: 54.3 },
+          { name: "Jahan et al. 2026", events: 11, total: 26, est: 42.3, low: 23.4, high: 63.1 }
+        ]
+      }
+    ];
+
+    function clampPct(val, max) {
+      return Math.max(0, Math.min(100, (val / max) * 100));
+    }
+
+    // SVG Forest Plot Row (Square point estimate, horizontal 95% CI whisker, vertical dashed pooled line, or pooled diamond)
+    function renderForestRowGraphic(est, low, high, pooledEst, scaleMax, isPooled = false, enlarged = false) {
+      const xEst = clampPct(est, scaleMax);
+      const xLow = clampPct(low, scaleMax);
+      const xHigh = clampPct(high, scaleMax);
+      const xPooled = clampPct(pooledEst, scaleMax);
+
+      if (isPooled) {
+        const hClass = enlarged ? "h-6" : "h-4";
+        return `
+          <svg class="w-full ${hClass} overflow-visible" viewBox="0 0 100 16" preserveAspectRatio="none">
+            <line x1="${xPooled}" y1="0" x2="${xPooled}" y2="16" stroke="#1d7b8c" stroke-width="0.9" stroke-dasharray="1.6,1.6" />
+            <polygon points="${xLow},8 ${xEst},2.5 ${xHigh},8 ${xEst},13.5" fill="#1e293b" />
+          </svg>
+        `;
+      }
+
+      const hClass = enlarged ? "h-5" : "h-3.5";
+      const sqW = enlarged ? 2.4 : 2.1;
+      return `
+        <svg class="w-full ${hClass} overflow-visible" viewBox="0 0 100 14" preserveAspectRatio="none">
+          <line x1="${xPooled}" y1="0" x2="${xPooled}" y2="14" stroke="#1d7b8c" stroke-width="0.7" stroke-dasharray="1.6,1.6" />
+          <line x1="${xLow}" y1="7" x2="${xHigh}" y2="7" stroke="#475569" stroke-width="1.05" />
+          <rect x="${Math.max(0, xEst - sqW / 2)}" y="${7 - sqW * 1.1}" width="${sqW}" height="${sqW * 2.2}" fill="#64748b" />
+        </svg>
+      `;
+    }
+
+    // X-axis scale bar
+    function renderAxisGraphic(ticks, scaleMax, enlarged = false) {
+      const fontSize = enlarged ? 5.2 : 6.2;
+      const tickMarks = ticks.map(t => {
+        const pos = clampPct(t, scaleMax);
+        return `
+          <g transform="translate(${pos}, 0)">
+            <line x1="0" y1="0" x2="0" y2="3.5" stroke="#475569" stroke-width="0.8" />
+            <text x="0" y="10.5" font-size="${fontSize}" fill="#334155" text-anchor="middle" font-family="Inter, sans-serif">${t}</text>
+          </g>
+        `;
+      }).join('');
+
+      return `
+        <svg class="w-full ${enlarged ? 'h-7' : 'h-6'} overflow-visible" viewBox="0 0 100 20" preserveAspectRatio="none">
+          <line x1="0" y1="0" x2="100" y2="0" stroke="#475569" stroke-width="0.8" />
+          ${tickMarks}
+          <text x="50" y="18.5" font-size="${fontSize}" font-weight="600" fill="#1e293b" text-anchor="middle" font-family="Inter, sans-serif">PA prevalence (%)</text>
+        </svg>
+      `;
+    }
+
+    // Build complete Figure card (renders all studies directly to preserve exact poster vertical proportions)
+    function buildFigureCardHTML(fig, enlarged = false) {
+      const textSize = enlarged ? "text-xs" : "text-[9.5px] sm:text-[10px]";
+      const headerSize = enlarged ? "text-[11px]" : "text-[8.5px] sm:text-[9px]";
+      const plotColWidth = enlarged ? "w-48 sm:w-64" : "w-28 sm:w-36";
+      const rowPad = enlarged ? "py-1" : "py-[1.5px]";
+
+      const rowsHTML = fig.studies.map(s => `
+        <tr class="border-b border-slate-100/80 hover:bg-slate-50/90 ${textSize} text-slate-700 leading-tight">
+          <td class="${rowPad} pr-1.5 font-medium whitespace-nowrap">${s.name}</td>
+          <td class="${rowPad} px-1 text-right tabular-nums text-slate-600">${s.events}</td>
+          <td class="${rowPad} px-1 text-right tabular-nums text-slate-600">${s.total}</td>
+          <td class="${rowPad} px-1.5 text-right tabular-nums whitespace-nowrap font-medium text-slate-800">${s.est.toFixed(1)} [${s.low.toFixed(1)}; ${s.high.toFixed(1)}]</td>
+          <td class="${rowPad} pl-2 ${plotColWidth}">${renderForestRowGraphic(s.est, s.low, s.high, fig.pooled.est, fig.scaleMax, false, enlarged)}</td>
+        </tr>
+      `).join('');
+
+      const hetRow = fig.heterogeneity && fig.heterogeneity !== "Single study stratum"
+        ? `Heterogeneity: ${fig.heterogeneity}`
+        : "";
+
+      return `
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="inline-block bg-[#f6ae42] text-white font-bold ${enlarged ? 'text-sm px-4 py-1' : 'text-xs px-3.5 py-0.5'} rounded-full shadow-2xs">
+            ${fig.label}
+          </span>
+          <span class="no-print text-[10px] font-semibold text-[#2394a6] opacity-80 group-hover:opacity-100">
+            ${enlarged ? '' : `${fig.setting} · ${fig.population}`}
+          </span>
+        </div>
+
+        <div class="forest-scroll overflow-x-auto">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b border-slate-400 ${headerSize} font-bold text-slate-700 leading-tight">
+                <th class="py-1 pr-1.5 align-bottom">Study</th>
+                <th class="py-1 px-1 text-right align-bottom">Events</th>
+                <th class="py-1 px-1 text-right align-bottom">Total</th>
+                <th class="py-1 px-1.5 text-right align-bottom">Events per 100 observations<br><span class="font-semibold text-slate-600">GLMM, Random, 95% CI</span></th>
+                <th class="py-1 pl-2 ${plotColWidth} text-center align-bottom">Events per 100 observations<br><span class="font-semibold text-slate-600">GLMM, Random, 95% CI</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHTML}
+              <!-- Pooled Total Row -->
+              <tr class="border-t border-slate-400 font-bold ${textSize} text-slate-900">
+                <td class="pt-1.5 pb-0.5 pr-1.5 whitespace-nowrap">Total (95% CI)</td>
+                <td class="pt-1.5 pb-0.5 px-1 text-right tabular-nums">${fig.pooled.events}</td>
+                <td class="pt-1.5 pb-0.5 px-1 text-right tabular-nums">${fig.pooled.total}</td>
+                <td class="pt-1.5 pb-0.5 px-1.5 text-right tabular-nums whitespace-nowrap">${fig.pooled.est.toFixed(1)} [${fig.pooled.low.toFixed(1)}; ${fig.pooled.high.toFixed(1)}]</td>
+                <td class="pt-1.5 pb-0.5 pl-2 ${plotColWidth}">${renderForestRowGraphic(fig.pooled.est, fig.pooled.low, fig.pooled.high, fig.pooled.est, fig.scaleMax, true, enlarged)}</td>
+              </tr>
+              <!-- Heterogeneity & X-Axis Row -->
+              <tr>
+                <td colspan="4" class="pt-0.5 pr-2 ${enlarged ? 'text-[11px]' : 'text-[8.5px] sm:text-[9px]'} text-slate-600 align-top">
+                  ${hetRow}
+                </td>
+                <td class="pt-0.5 pl-2 ${plotColWidth}">
+                  ${renderAxisGraphic(fig.ticks, fig.scaleMax, enlarged)}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // Render all 6 figures into the asymmetric 2-column grid
+    figuresData.forEach(fig => {
+      const container = document.getElementById(`fig-${fig.id}`);
+      if (container) {
+        container.innerHTML = buildFigureCardHTML(fig, false);
+      }
+    });
+
+    // Modal Inspector Logic
+    const modal = document.getElementById('figureModal');
+    const modalBadge = document.getElementById('modalBadge');
+    const modalContext = document.getElementById('modalContext');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalBody = document.getElementById('modalBody');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function openFigureModal(figId) {
+      const fig = figuresData.find(f => f.id === Number(figId));
+      if (!fig) return;
+      modalBadge.textContent = fig.label;
+      modalContext.textContent = `${fig.setting} · ${fig.population}`;
+      modalTitle.textContent = `Pooled PA Prevalence: ${fig.pooled.est.toFixed(1)} per 100 people (95% CI: ${fig.pooled.low.toFixed(1)}–${fig.pooled.high.toFixed(1)})`;
+      modalSubtitle.textContent = `Total: ${fig.pooled.events.toLocaleString()} PA cases across ${fig.pooled.total.toLocaleString()} participants (${fig.studies.length} ${fig.studies.length === 1 ? 'study' : 'studies'})`;
+      modalBody.innerHTML = buildFigureCardHTML(fig, true);
+      modal.classList.remove('hidden');
+    }
+
+    document.querySelectorAll('.figure-card').forEach(card => {
+      card.addEventListener('click', () => openFigureModal(card.dataset.fig));
+    });
+
+    closeModalBtn.addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        modal.classList.add('hidden');
+      }
+    });
+
+    // Zoom Toggle (Fit Width vs 100% Wide Inspection)
+    const zoomToggleBtn = document.getElementById('zoomToggleBtn');
+    const posterWrapper = document.getElementById('posterWrapper');
+    let isWideZoom = false;
+
+    zoomToggleBtn.addEventListener('click', () => {
+      isWideZoom = !isWideZoom;
+      if (isWideZoom) {
+        posterWrapper.classList.remove('max-w-[1140px]');
+        posterWrapper.classList.add('max-w-[1480px]');
+        zoomToggleBtn.textContent = 'Zoom: 100% Wide';
+      } else {
+        posterWrapper.classList.remove('max-w-[1480px]');
+        posterWrapper.classList.add('max-w-[1140px]');
+        zoomToggleBtn.textContent = 'Zoom: Fit Width';
+      }
+    });
+
+    // Copy Corrected Text to Clipboard (using textarea + execCommand fallback for iframe compatibility)
+    const copyTextBtn = document.getElementById('copyTextBtn');
+    const toastMsg = document.getElementById('toastMsg');
+
+    copyTextBtn.addEventListener('click', () => {
+      const fullCorrectedText = [
+        "Prevalence of primary aldosteronism throughout the hypertension severity spectrum and by referral setting: a systematic review and meta-analysis",
+        "Yu-Wen Lin¹, Po-Cheng Wu², Phu Nguyen Trong Tran³, Vin-Cent Wu⁴, Jui-Yi Chen¹,⁵,⁶ and TAIPAI group",
+        "",
+        "Background:",
+        "Primary aldosteronism (PA) is a common but underdiagnosed cause of hypertension associated with excess cardiovascular and kidney risk, yet its population burden remains poorly defined. Reported prevalence varies substantially by hypertension severity and referral setting, complicating the interpretation and generalisability of epidemiological estimates. We aimed to define PA prevalence throughout the blood-pressure spectrum and determine how clinical setting, geography, socioeconomic context, and calendar time shape its epidemiology.",
+        "",
+        "Methods:",
+        "We searched PubMed, Embase, and the Cochrane Library from database inception to May 15, 2026, for studies reporting PA prevalence in the normotensive population or among people with hypertension or resistant hypertension. Each population was stratified by recruitment setting (referral or non-referral). Two reviewers independently selected studies, extracted data, and assessed study quality with the JBI (Joanna Briggs Institute) critical appraisal checklist for studies reporting prevalence data, as appropriate. We pooled prevalence in each stratum using random-effects generalised linear mixed models with a logit link. Prespecified subgroup analyses considered study design, study scale, WHO region, and national income category. For hypertensive populations, meta-regression assessed temporal trends and interactions between the midpoint of data collection and these study-level characteristics.",
+        "",
+        "Results:",
+        "We included 51 studies comprising 59,383 participants and 4,533 PA cases. In non-referral settings, pooled PA prevalence increased from 3.9 per 100 people (95% CI 1.1–13.2) (Figure 1) in the normotensive population to 7.4 (5.6–9.7) (Figure 2) among people with hypertension and 14.9 (7.5–27.3) (Figure 3) among those with resistant hypertension. Corresponding estimates in referral settings were 13.0 per 100 people (7.7–21.1) (Figure 4), 12.3 (8.6–17.3) (Figure 5), and 21.7 (13.6–32.9) (Figure 6), respectively. Estimates varied by WHO region and national income category, although several subgroups contained few studies. Among non-referral hypertensive populations, the temporal trend differed by WHO region (p interaction=0.03).",
+        "",
+        "Conclusion:",
+        "PA is common throughout the blood-pressure spectrum, with prevalence estimates rising numerically with hypertension severity and remaining higher in referral settings. This pattern reflects differences in clinical phenotype, population selection, and case ascertainment rather than a single universal prevalence. Recognising this context dependency is essential for defining disease burden and informing PA screening strategies."
+      ].join("\n");
+
+      const textarea = document.createElement('textarea');
+      textarea.value = fullCorrectedText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        toastMsg.classList.remove('hidden');
+        setTimeout(() => toastMsg.classList.add('hidden'), 2600);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(textarea);
+    });
+  </script>
+</body>
+</html>
